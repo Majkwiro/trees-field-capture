@@ -12,7 +12,7 @@
  * address does not change, and a downloaded file's does. Changing the version
  * below replaces the copy of the form and leaves every saved entry untouched.
  */
-var CACHE = "trees-field-capture-v5.8";
+var CACHE = "trees-field-capture-v5.8-8aadb2f2";
 
 /* The page is the only file that must be cached: the form carries its own
  * styling and its own script. The rest are nice to have, and a missing one is
