@@ -2,89 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#123c20">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TREES Field Capture</title>
 <style>
-:root{--fs:1.15;--green:#1d5b32;--dark:#123c20;--leaf:#7ab86e;--pale:#e8f1ea;--cream:#fbfbf8;
+:root{--green:#1d5b32;--dark:#123c20;--leaf:#7ab86e;--pale:#e8f1ea;--cream:#fbfbf8;
   --ink:#1c2119;--muted:#5f6b62;--line:#c9d3cc;--red:#8f2317;--amber:#8a5a00;--blue:#2f6fad}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:calc(16px*var(--fs));
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;
   color:var(--ink);background:var(--cream);padding-bottom:96px}
 header{background:var(--dark);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20}
-.fsz{position:absolute;right:12px;top:12px;display:flex;gap:6px}
-.fsz button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;min-width:40px;height:36px;font-size:16px;font-weight:700;font-family:inherit}
-header .t{font-size:calc(19px*var(--fs));font-weight:700;letter-spacing:3px}
-header .s{font-size:calc(11px*var(--fs));opacity:.85;margin-top:2px}
+header .t{font-size:19px;font-weight:700;letter-spacing:3px}
+header .s{font-size:11px;opacity:.85;margin-top:2px}
 nav.tabs{display:flex;background:var(--green);position:sticky;top:56px;z-index:19}
 nav.tabs button{flex:1;position:relative;background:none;border:0;color:#fff;
-  padding:15px 2px 10px;font-size:min(calc(12.5px*var(--fs)),15px);line-height:1.2;font-family:inherit;
+  padding:15px 2px 10px;font-size:12.5px;line-height:1.2;font-family:inherit;
   border-bottom:3px solid transparent;white-space:nowrap;letter-spacing:-.2px}
 /* The count sits on the tab rather than inside its label. Written inline as
    "(2)", "Survival (2)" was wider than a fifth of a telephone screen, so every
    label wrapped onto two lines and the bar looked broken. */
 nav.tabs button .cnt{position:absolute;top:2px;right:4px;background:var(--leaf);
-  color:var(--dark);font-size:calc(9.5px*var(--fs));font-weight:700;line-height:1;padding:2px 4px;
+  color:var(--dark);font-size:9.5px;font-weight:700;line-height:1;padding:2px 4px;
   border-radius:8px;min-width:13px}
 nav.tabs button .cnt:empty{display:none}
-@media (max-width:340px){nav.tabs button{font-size:min(calc(11.5px*var(--fs)),13.5px);padding:15px 1px 10px}}
+@media (max-width:340px){nav.tabs button{font-size:11.5px;padding:15px 1px 10px}}
 nav.tabs button.on{border-bottom-color:var(--leaf);font-weight:700;background:rgba(0,0,0,.15)}
 main{padding:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;
   margin-bottom:12px}
-h2{font-size:calc(15px*var(--fs));margin:0 0 12px;color:var(--dark);text-transform:uppercase;
+h2{font-size:15px;margin:0 0 12px;color:var(--dark);text-transform:uppercase;
   letter-spacing:.7px}
-h3{font-size:calc(14px*var(--fs));margin:16px 0 8px;color:var(--green)}
-label{display:block;font-size:calc(13px*var(--fs));font-weight:600;color:var(--dark);margin:12px 0 4px}
+h3{font-size:14px;margin:16px 0 8px;color:var(--green)}
+label{display:block;font-size:13px;font-weight:600;color:var(--dark);margin:12px 0 4px}
 label .req{color:var(--red)}
-input,select,textarea{width:100%;padding:12px 10px;font-size:calc(16px*var(--fs));font-family:inherit;
+input,select,textarea{width:100%;padding:12px 10px;font-size:16px;font-family:inherit;
   border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--leaf);border-color:var(--leaf)}
 textarea{min-height:64px}
-small.hint{display:block;font-size:calc(12px*var(--fs));color:var(--muted);margin-top:4px;line-height:1.4}
+small.hint{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
-.btn{display:block;width:100%;padding:15px;font-size:calc(16px*var(--fs));font-weight:700;
+.btn{display:block;width:100%;padding:15px;font-size:16px;font-weight:700;
   font-family:inherit;border:0;border-radius:8px;background:var(--green);color:#fff;
   margin-top:14px}
 .btn:active{background:var(--dark)}
 .btn.sec{background:#fff;color:var(--green);border:2px solid var(--green)}
 .btn.warn{background:#fff;color:var(--red);border:2px solid var(--red)}
-.btn.sm{padding:10px;font-size:calc(14px*var(--fs));margin-top:8px}
+.btn.sm{padding:10px;font-size:14px;margin-top:8px}
 .btn:disabled{opacity:.45}
 .gps{background:var(--pale);border-radius:8px;padding:12px;margin-top:8px}
-.gpsline{font-size:calc(13px*var(--fs));line-height:1.5;margin-top:8px;color:var(--muted)}
+.gpsline{font-size:13px;line-height:1.5;margin-top:8px;color:var(--muted)}
 .gpsline.good{color:var(--green);font-weight:700}
 .gpsline.bad{color:var(--amber);font-weight:700}
 .gpsline.err{color:var(--red);font-weight:700}
-.readout{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:calc(13px*var(--fs))}
+.readout{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13px}
 .readout b{font-family:"Courier New",monospace}
 .newsp{border:1px solid var(--leaf);border-left:4px solid var(--leaf);border-radius:6px;
   padding:12px 14px;margin:10px 0;background:#f4faf3}
-.newsp .nshead{font-weight:700;color:var(--dark);font-size:calc(14px*var(--fs))}
-.newsp .nsnote{font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.5;margin:6px 0 0}
+.newsp .nshead{font-weight:700;color:var(--dark);font-size:14px}
+.newsp .nsnote{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
 .sp .new{display:inline-block;margin-left:6px;background:var(--leaf);color:var(--dark);
-  font-size:calc(10px*var(--fs));font-weight:700;padding:1px 6px;border-radius:8px;vertical-align:middle}
+  font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;vertical-align:middle}
 .sp{border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:6px;
   padding:10px 12px;margin-bottom:8px;background:#fbfdfb}
-.sp .n{font-weight:700;font-size:calc(14px*var(--fs))}
-.sp .d{font-size:calc(12px*var(--fs));color:var(--muted);margin-top:2px}
-.sp .x{float:right;color:var(--red);font-weight:700;padding:2px 8px;font-size:calc(18px*var(--fs))}
+.sp .n{font-weight:700;font-size:14px}
+.sp .d{font-size:12px;color:var(--muted);margin-top:2px}
+.sp .x{float:right;color:var(--red);font-weight:700;padding:2px 8px;font-size:18px}
 .tot{background:var(--dark);color:#fff;border-radius:8px;padding:12px 14px;
-  font-size:calc(15px*var(--fs));font-weight:700;text-align:center;margin-bottom:10px}
+  font-size:15px;font-weight:700;text-align:center;margin-bottom:10px}
 .saved{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;
   background:#fff}
-.saved .h{font-weight:700;font-size:calc(14px*var(--fs))}
-.saved .m{font-size:calc(12px*var(--fs));color:var(--muted);margin-top:3px;line-height:1.5}
-.pill{display:inline-block;padding:2px 9px;border-radius:11px;font-size:calc(11px*var(--fs));
+.saved .h{font-weight:700;font-size:14px}
+.saved .m{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.pill{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11px;
   background:var(--pale);color:var(--dark);font-weight:700}
 .pill.b{background:#dbe9f5;color:#1d4d78}
-.msg{border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:calc(14px*var(--fs));line-height:1.5}
+.msg{border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.5}
 .msg.ok{background:#e6f3e9;border:1px solid #a8ceb4;color:#17492a}
 .msg.bad{background:#fbeae7;border:1px solid #e0b0a8;color:var(--red)}
 .msg.info{background:#e9f0f6;border:1px solid #b4c8da;color:#1d4d78}
@@ -92,17 +85,21 @@ small.hint{display:block;font-size:calc(12px*var(--fs));color:var(--muted);margi
   padding:10px 12px;display:flex;gap:8px;z-index:20}
 .foot .btn{margin:0}
 .empty{color:var(--muted);font-style:italic;text-align:center;padding:24px 10px;
-  font-size:calc(14px*var(--fs))}
+  font-size:14px}
 .hide{display:none !important}
 details{margin-top:10px}
-summary{font-size:calc(13px*var(--fs));color:var(--green);font-weight:700;padding:6px 0}
-details p{font-size:calc(13px*var(--fs));color:var(--muted);line-height:1.55}
+summary{font-size:13px;color:var(--green);font-weight:700;padding:6px 0}
+details p{font-size:13px;color:var(--muted);line-height:1.55}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123c20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
 <header>
-  <div class="fsz"><button type="button" onclick="textSize(-1)" aria-label="Smaller text">A&minus;</button><button type="button" onclick="textSize(1)" aria-label="Larger text">A+</button></div>
   <div class="t">TREES</div>
   <div class="s">Field capture &middot; Forestry Commission of Zimbabwe<br><span id="ver"></span></div>
 </header>
@@ -168,12 +165,6 @@ details p{font-size:calc(13px*var(--fs));color:var(--muted);line-height:1.55}
     <h2>How it was planted</h2>
     <label>Purpose</label>
     <select id="planting_purpose"></select>
-
-    <label>Spacing <span class="req">*</span></label>
-    <input id="spacing" placeholder="3m x 3m" autocomplete="off">
-    <small class="hint">The area is worked out from this and the number of trees, so it is
-      not entered separately. Write 3m x 3m, or 2.5m x 3m, or 3m for a square spacing.</small>
-    <div id="spacingCalc" class="gpsline"></div>
 
     <h3>Who took part</h3>
     <div class="row2">
@@ -253,11 +244,18 @@ details p{font-size:calc(13px*var(--fs));color:var(--muted);line-height:1.55}
       <div><label>Supplied</label><input id="sp_supplied" inputmode="numeric"></div>
       <div><label>Planted <span class="req">*</span></label><input id="sp_planted" inputmode="numeric"></div>
     </div>
+    <label>Spacing <span class="req">*</span></label>
+    <input id="sp_spacing" placeholder="3m x 3m" autocomplete="off">
+    <small class="hint">This species' own spacing. Eucalyptus is usually 3m x 3m; citrus and
+      other fruit want 6m x 6m or wider. Write 3m x 3m, or 2.5m x 3m, or 3m for a square
+      spacing. The area is worked out from this, so it is not entered separately.</small>
+    <div id="spacingCalc" class="gpsline"></div>
     <label>Stock type</label>
     <select id="sp_stock"></select>
     <button class="btn sec" onclick="addSpecies()">Add this species</button>
-    <small class="hint">Add one row for each species in the planting. Supplied and planted
-      are recorded separately: the difference is the loss in transport and handling.</small>
+    <small class="hint">Add one row for each species in the planting, each with its own
+      spacing. Supplied and planted are recorded separately: the difference is the loss in
+      transport and handling.</small>
   </div>
 
   <div class="card">
@@ -516,7 +514,7 @@ details p{font-size:calc(13px*var(--fs));color:var(--muted);line-height:1.55}
 </div>
 
 <script>
-var CFG = {"headers":["event_code","event_name","site_name","district","ward_number","season","group_name","officer_name","planting_date","planting_purpose","spacing","area_planted_ha","participants_total","participants_female","participants_youth","participants_disability","latitude","longitude","species_scientific_name","species_common_name","species_local_name","species_origin","species_category","seedlings_supplied","seedlings_planted","stock_type","notes"],"pointHeaders":["point_seq","point_label","latitude","longitude","altitude_m","gps_accuracy_m","feature_note","captured_on","captured_by"],"assessHeaders":["event_code","species_scientific_name","assessment_date","months_after_planting","trees_assessed","trees_alive","mean_height_cm","main_mortality_cause","assessed_by","notes"],"mortality":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"nurseryHeaders":["name","nursery_type","district","ward_number","operator","latitude","longitude","gps_accuracy_m","annual_capacity","contact_person","phone","notes"],"nurseryTypes":["Forestry Commission","Community","School","Private","Non-governmental organisation","Rural District Council","Institutional"],"speciesOrigin":["Indigenous","Exotic"],"speciesCategory":["Timber","Fruit","Fuelwood","Agroforestry","Medicinal","Ornamental","Fodder"],"species":[["Adansonia digitata","Baobab","Indigenous"],["Afzelia quanzensis","Pod mahogany","Indigenous"],["Albizia amara","Bitter albizia","Indigenous"],["Azanza garckeana","Snot apple","Indigenous"],["Baikiaea plurijuga","Zambezi teak","Indigenous"],["Brachystegia spiciformis","Msasa","Indigenous"],["Cajanus cajan","Pigeon pea","Exotic"],["Carica papaya","Pawpaw","Exotic"],["Citrus limon","Lemon","Exotic"],["Citrus sinensis","Sweet orange","Exotic"],["Colophospermum mopane","Mopane","Indigenous"],["Combretum imberbe","Leadwood","Indigenous"],["Diospyros mespiliformis","Jackalberry","Indigenous"],["Erythrina abyssinica","Lucky bean tree","Indigenous"],["Eucalyptus camaldulensis","River red gum","Exotic"],["Eucalyptus cloeziana","Gympie messmate","Exotic"],["Eucalyptus grandis","Rose gum","Exotic"],["Eucalyptus grandis x camaldulensis","GxC hybrid","Exotic"],["Eucalyptus grandis x tereticornis","GxT hybrid","Exotic"],["Eucalyptus tereticornis","Forest red gum","Exotic"],["Faidherbia albida","Apple-ring acacia","Indigenous"],["Ficus sycomorus","Sycamore fig","Indigenous"],["Gliricidia sepium","Gliricidia","Exotic"],["Gmelina arborea","Gmelina","Exotic"],["Grevillea robusta","Silky oak","Exotic"],["Julbernardia globiflora","Munondo","Indigenous"],["Khaya anthotheca","Red mahogany","Indigenous"],["Kigelia africana","Sausage tree","Indigenous"],["Leucaena leucocephala","Leucaena","Exotic"],["Macadamia integrifolia","Macadamia","Exotic"],["Mangifera indica","Mango","Exotic"],["Moringa oleifera","Moringa","Exotic"],["Parinari curatellifolia","Mobola plum","Indigenous"],["Persea americana","Avocado","Exotic"],["Pinus elliottii","Slash pine","Exotic"],["Pinus patula","Patula pine","Exotic"],["Pinus taeda","Loblolly pine","Exotic"],["Psidium guajava","Guava","Exotic"],["Pterocarpus angolensis","Mukwa / Bloodwood","Indigenous"],["Sclerocarya birrea","Marula","Indigenous"],["Senegalia polyacantha","White thorn","Indigenous"],["Senna spectabilis","Cassia","Exotic"],["Strychnos cocculoides","Monkey orange","Indigenous"],["Syzygium cordatum","Waterberry","Indigenous"],["Tephrosia vogelii","Fish bean","Exotic"],["Terminalia sericea","Silver cluster leaf","Indigenous"],["Trichilia emetica","Natal mahogany","Indigenous"],["Uapaca kirkiana","Wild loquat","Indigenous"],["Vachellia karroo","Sweet thorn","Indigenous"],["Vachellia sieberiana","Paperbark thorn","Indigenous"],["Ziziphus mauritiana","Indian jujube","Indigenous"]],"districts":["Beitbridge","Bikita","Bindura","Binga","Bubi","Buhera","Bulawayo","Bulilima","Chegutu","Chikomba","Chimanimani","Chipinge","Chiredzi","Chirumhanzu","Chivi","Gokwe North","Gokwe South","Goromonzi","Guruve","Gutu","Gwanda","Gweru","Harare","Hurungwe","Hwange","Hwedza","Insiza","Kariba","Kwekwe","Lupane","Makonde","Makoni","Mangwe","Marondera","Masvingo","Matobo","Mazowe","Mberengwa","Mbire","Mhondoro-Ngezi","Mount Darwin","Mudzi","Murehwa","Mutare","Mutasa","Mutoko","Muzarabani","Mwenezi","Nkayi","Nyanga","Rushinga","Sanyati","Seke","Shamva","Shurugwi","Tsholotsho","Umguza","Umzingwane","Uzumba Maramba Pfungwe","Zaka","Zvimba","Zvishavane"],"purposes":["Woodlot","Fruit orchard","Boundary planting","Riverbank protection","Gully reclamation","Agroforestry","Enrichment planting","Amenity or shade","Fodder bank","Windbreak"],"methods":["Pitting","Ripped lines","Ploughed lines","Direct sowing","Micro-catchment pits","Trench planting"],"stock":["Containerised","Bare root","Rooted cutting","Wildling","Direct seed"],"groups":["School","Community group","Household","Church group","Youth group","Women's group","Institution","Rural District Council","Private grower","Other"],"seasons":["2024/5","2025/6","2026/7","2027/8"],"causes":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"limit":5.0,"version":"5.8","versionDate":"9 November 2026"};
+var CFG = {"headers":["event_code","event_name","site_name","district","ward_number","season","group_name","officer_name","planting_date","planting_purpose","spacing","area_planted_ha","participants_total","participants_female","participants_youth","participants_disability","latitude","longitude","species_scientific_name","species_common_name","species_local_name","species_origin","species_category","seedlings_supplied","seedlings_planted","stock_type","notes"],"pointHeaders":["point_seq","point_label","latitude","longitude","altitude_m","gps_accuracy_m","feature_note","captured_on","captured_by"],"assessHeaders":["event_code","species_scientific_name","assessment_date","months_after_planting","trees_assessed","trees_alive","mean_height_cm","main_mortality_cause","assessed_by","notes"],"mortality":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"nurseryHeaders":["name","nursery_type","district","ward_number","operator","latitude","longitude","gps_accuracy_m","annual_capacity","contact_person","phone","notes"],"nurseryTypes":["Forestry Commission","Community","School","Private","Non-governmental organisation","Rural District Council","Institutional"],"speciesOrigin":["Indigenous","Exotic"],"speciesCategory":["Timber","Fruit","Fuelwood","Agroforestry","Medicinal","Ornamental","Fodder"],"species":[["Adansonia digitata","Baobab","Indigenous"],["Afzelia quanzensis","Pod mahogany","Indigenous"],["Albizia amara","Bitter albizia","Indigenous"],["Azanza garckeana","Snot apple","Indigenous"],["Baikiaea plurijuga","Zambezi teak","Indigenous"],["Brachystegia spiciformis","Msasa","Indigenous"],["Cajanus cajan","Pigeon pea","Exotic"],["Carica papaya","Pawpaw","Exotic"],["Citrus limon","Lemon","Exotic"],["Citrus sinensis","Sweet orange","Exotic"],["Colophospermum mopane","Mopane","Indigenous"],["Combretum imberbe","Leadwood","Indigenous"],["Diospyros mespiliformis","Jackalberry","Indigenous"],["Erythrina abyssinica","Lucky bean tree","Indigenous"],["Eucalyptus camaldulensis","River red gum","Exotic"],["Eucalyptus cloeziana","Gympie messmate","Exotic"],["Eucalyptus grandis","Rose gum","Exotic"],["Eucalyptus grandis x camaldulensis","GxC hybrid","Exotic"],["Eucalyptus grandis x tereticornis","GxT hybrid","Exotic"],["Eucalyptus tereticornis","Forest red gum","Exotic"],["Faidherbia albida","Apple-ring acacia","Indigenous"],["Ficus sycomorus","Sycamore fig","Indigenous"],["Gliricidia sepium","Gliricidia","Exotic"],["Gmelina arborea","Gmelina","Exotic"],["Grevillea robusta","Silky oak","Exotic"],["Julbernardia globiflora","Munondo","Indigenous"],["Khaya anthotheca","Red mahogany","Indigenous"],["Kigelia africana","Sausage tree","Indigenous"],["Leucaena leucocephala","Leucaena","Exotic"],["Macadamia integrifolia","Macadamia","Exotic"],["Mangifera indica","Mango","Exotic"],["Moringa oleifera","Moringa","Exotic"],["Parinari curatellifolia","Mobola plum","Indigenous"],["Persea americana","Avocado","Exotic"],["Pinus elliottii","Slash pine","Exotic"],["Pinus patula","Patula pine","Exotic"],["Pinus taeda","Loblolly pine","Exotic"],["Psidium guajava","Guava","Exotic"],["Pterocarpus angolensis","Mukwa / Bloodwood","Indigenous"],["Sclerocarya birrea","Marula","Indigenous"],["Senegalia polyacantha","White thorn","Indigenous"],["Senna spectabilis","Cassia","Exotic"],["Strychnos cocculoides","Monkey orange","Indigenous"],["Syzygium cordatum","Waterberry","Indigenous"],["Tephrosia vogelii","Fish bean","Exotic"],["Terminalia sericea","Silver cluster leaf","Indigenous"],["Trichilia emetica","Natal mahogany","Indigenous"],["Uapaca kirkiana","Wild loquat","Indigenous"],["Vachellia karroo","Sweet thorn","Indigenous"],["Vachellia sieberiana","Paperbark thorn","Indigenous"],["Ziziphus mauritiana","Indian jujube","Indigenous"]],"districts":["Beitbridge","Bikita","Bindura","Binga","Bubi","Buhera","Bulawayo","Bulilima","Chegutu","Chikomba","Chimanimani","Chipinge","Chiredzi","Chirumhanzu","Chivi","Gokwe North","Gokwe South","Goromonzi","Guruve","Gutu","Gwanda","Gweru","Harare","Hurungwe","Hwange","Hwedza","Insiza","Kariba","Kwekwe","Lupane","Makonde","Makoni","Mangwe","Marondera","Masvingo","Matobo","Mazowe","Mberengwa","Mbire","Mhondoro-Ngezi","Mount Darwin","Mudzi","Murehwa","Mutare","Mutasa","Mutoko","Muzarabani","Mwenezi","Nkayi","Nyanga","Rushinga","Sanyati","Seke","Shamva","Shurugwi","Tsholotsho","Umguza","Umzingwane","Uzumba Maramba Pfungwe","Zaka","Zvimba","Zvishavane"],"purposes":["Woodlot","Fruit orchard","Boundary planting","Riverbank protection","Gully reclamation","Agroforestry","Enrichment planting","Amenity or shade","Fodder bank","Windbreak"],"methods":["Pitting","Ripped lines","Ploughed lines","Direct sowing","Micro-catchment pits","Trench planting"],"stock":["Containerised","Bare root","Rooted cutting","Wildling","Direct seed"],"groups":["School","Community group","Household","Church group","Youth group","Women's group","Institution","Rural District Council","Private grower","Other"],"seasons":["2024/5","2025/6","2026/7","2027/8"],"causes":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"limit":5.0,"version":"5.8","versionDate":"15 December 2026"};
 var K = "trees.capture.v1";
 var store = { events: [], points: [], last: {} };
 var species = [];
@@ -614,7 +612,7 @@ function init(){
   fillDueDistricts();
   document.getElementById("as_assessed").addEventListener("input", survCalc);
   document.getElementById("as_alive").addEventListener("input", survCalc);
-  document.getElementById("spacing").addEventListener("input", spacingCalc);
+  document.getElementById("sp_spacing").addEventListener("input", spacingCalc);
   document.getElementById("sp_planted").addEventListener("input", spacingCalc);
   render();
 }
@@ -636,16 +634,32 @@ function parseSpacing(t){
   return nums.length === 1 ? nums[0]*nums[0] : nums[0]*nums[1];
 }
 function spacingCalc(){
-  var m2 = parseSpacing(val("spacing"));
+  /* The area of a planting is the sum of what each species occupies, so this
+     shows the row being entered, and the running total underneath it. */
+  var m2 = parseSpacing(val("sp_spacing"));
   var el = document.getElementById("spacingCalc");
-  if (!m2){ el.className = "gpsline"; el.textContent = ""; return; }
+  var done = speciesArea();
+  if (!m2){
+    el.className = done ? "gpsline good" : "gpsline";
+    el.textContent = done ? "Species recorded so far: " + done.toFixed(4) + " hectares." : "";
+    return;
+  }
   var sph = Math.round(10000/m2);
-  var n = treeTotal();
+  var n = parseInt(val("sp_planted"),10) || 0;
   var txt = m2.toFixed(1) + " m\u00b2 per tree, " + sph.toLocaleString() + " stems per hectare";
-  if (n) txt += ".  " + n.toLocaleString() + " trees will compute to "
-    + (n*m2/10000).toFixed(4) + " hectares.";
+  if (n) txt += ".  " + n.toLocaleString() + " trees of this species is "
+    + (n*m2/10000).toFixed(4) + " hectares";
+  if (done) txt += ", on top of " + done.toFixed(4) + " already recorded";
   el.className = "gpsline good";
-  el.textContent = txt;
+  el.textContent = txt + ".";
+}
+function speciesArea(){
+  /* Hectares across the species already added, each at its own spacing. */
+  return species.reduce(function(a, s){
+    var m2 = parseSpacing(s.spacing || "");
+    var n = parseInt(s.planted, 10) || 0;
+    return a + (m2 ? n * m2 / 10000 : 0);
+  }, 0);
 }
 
 /* ------------------------------------------------------------------- GPS */
@@ -1049,10 +1063,22 @@ function addSpecies(){
   if (!planted || parseInt(planted,10) <= 0){
     msg("bad","Enter how many of that species were planted."); return;
   }
+  var spacing = val("sp_spacing");
+  if (!spacing){
+    msg("bad","Enter the spacing for this species. Species in one planting are not spaced "
+             + "alike, so the area is worked out from each one's own spacing.");
+    return;
+  }
+  if (!parseSpacing(spacing)){
+    msg("bad","That spacing could not be read. Write it as 3m x 3m, 2.5m x 3m, or 3m for a "
+             + "square spacing.");
+    return;
+  }
   var own = speciesDetail(name);
   species.push({ name:name, supplied:val("sp_supplied"), planted:planted,
-                 stock:val("sp_stock"), own: !!own });
-  set("sp_name",""); set("sp_supplied",""); set("sp_planted",""); set("sp_stock","");
+                 spacing:spacing, stock:val("sp_stock"), own: !!own });
+  set("sp_name",""); set("sp_supplied",""); set("sp_planted","");
+  set("sp_spacing",""); set("sp_stock","");
   render(); spacingCalc();
 }
 function delSpecies(i){ species.splice(i,1); render(); spacingCalc(); }
@@ -1061,7 +1087,7 @@ function delSpecies(i){ species.splice(i,1); render(); spacingCalc(); }
 function saveEvent(){
   var need = [["event_code","the event code"],["site_name","the site name"],
               ["district","the district"],["season","the season"],
-              ["planting_date","the planting date"],["spacing","the spacing"]];
+              ["planting_date","the planting date"]];
   for (var i=0;i<need.length;i++){
     if (!val(need[i][0])){ msg("bad","Enter " + need[i][1] + " before saving."); return; }
   }
@@ -1073,7 +1099,7 @@ function saveEvent(){
   var base = {};
   CFG.headers.forEach(function(h){ base[h] = ""; });
   ["event_code","event_name","site_name","district","ward_number","season","group_name",
-   "officer_name","planting_date","planting_purpose","spacing","participants_total",
+   "officer_name","planting_date","planting_purpose","participants_total",
    "participants_female","participants_youth","participants_disability",
    "latitude","longitude","notes"]
     .forEach(function(k){ base[k] = val(k); });
@@ -1094,6 +1120,7 @@ function saveEvent(){
     }
     r.seedlings_supplied = s.supplied;
     r.seedlings_planted = s.planted;
+    r.spacing = s.spacing || "";
     r.stock_type = s.stock;
     return r;
   });
@@ -1105,7 +1132,7 @@ function saveEvent(){
   save();
   var kept = { district:val("district"), ward_number:val("ward_number"),
     season:val("season"), officer_name:val("officer_name") };
-  ["event_code","event_name","site_name","group_name","spacing","participants_total",
+  ["event_code","event_name","site_name","group_name","participants_total",
    "participants_female","participants_youth","participants_disability",
    "latitude","longitude","notes"]
     .forEach(function(k){ set(k,""); });
@@ -1189,6 +1216,12 @@ function render(){
       + (s.own ? '<span class="new">added here</span>' : '') + '</div><div class="d">'
       + parseInt(s.planted,10).toLocaleString() + ' planted'
       + (s.supplied ? ", " + parseInt(s.supplied,10).toLocaleString() + " supplied" : "")
+      + (s.spacing ? " &middot; " + s.spacing : "")
+      + (function(){
+          var m2 = parseSpacing(s.spacing || "");
+          var n = parseInt(s.planted,10) || 0;
+          return (m2 && n) ? " &middot; " + (n*m2/10000).toFixed(3) + " ha" : "";
+        })()
       + (s.stock ? " &middot; " + s.stock : "") + '</div></div>';
   }).join("");
 
@@ -1664,8 +1697,13 @@ document.addEventListener("input", function(e){
   if (e.target && e.target.id === "bp_unit") render();
 });
 </script>
-
 <script>
+/* Installed as an application the form has an address that does not change, so
+   entries stay where the officer left them, and it is served over https, so the
+   telephone will give it a position. Both field problems go at once.
+
+   A failure here is not worth interrupting anybody over: the form still works,
+   it simply will not open without a connection until the next successful visit. */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").catch(function (e) {
@@ -1673,18 +1711,6 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
-</script>
-<script>
-/* Text size: A- / A+ in the header. Remembered on this phone. */
-var FS_STEPS=[1,1.15,1.3,1.45];
-function applyFs(i){document.documentElement.style.setProperty("--fs",FS_STEPS[i]);
-  var h=document.querySelector("header"),n=document.querySelector("nav.tabs");
-  if(h&&n)n.style.top=h.offsetHeight+"px";}
-window.addEventListener("resize",function(){applyFs(+(localStorage.getItem("trees_fs")||1));});
-function textSize(d){var i=+(localStorage.getItem("trees_fs")||1);
-  i=Math.max(0,Math.min(FS_STEPS.length-1,i+d));
-  try{localStorage.setItem("trees_fs",i);}catch(e){} applyFs(i);}
-try{applyFs(+(localStorage.getItem("trees_fs")||1));}catch(e){}
 </script>
 </body>
 </html>
