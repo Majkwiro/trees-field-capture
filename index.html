@@ -163,8 +163,6 @@ details p{font-size:13px;color:var(--muted);line-height:1.55}
 
   <div class="card">
     <h2>How it was planted</h2>
-    <label>Purpose</label>
-    <select id="planting_purpose"></select>
 
     <h3>Who took part</h3>
     <div class="row2">
@@ -250,12 +248,18 @@ details p{font-size:13px;color:var(--muted);line-height:1.55}
       other fruit want 6m x 6m or wider. Write 3m x 3m, or 2.5m x 3m, or 3m for a square
       spacing. The area is worked out from this, so it is not entered separately.</small>
     <div id="spacingCalc" class="gpsline"></div>
+    <label>Purpose <span class="req">*</span></label>
+    <input id="sp_purpose" list="purposeList" placeholder="Woodlot" autocomplete="off">
+    <datalist id="purposeList"></datalist>
+    <small class="hint">What this species was planted for. At one planting the citrus may
+      be an orchard while the eucalyptus is for fuelwood, so each species is recorded with
+      its own purpose. Choose from the list, or type your own if none of them fit.</small>
     <label>Stock type</label>
     <select id="sp_stock"></select>
     <button class="btn sec" onclick="addSpecies()">Add this species</button>
     <small class="hint">Add one row for each species in the planting, each with its own
-      spacing. Supplied and planted are recorded separately: the difference is the loss in
-      transport and handling.</small>
+      spacing and purpose. Supplied and planted are recorded separately: the difference is
+      the loss in transport and handling.</small>
   </div>
 
   <div class="card">
@@ -514,7 +518,7 @@ details p{font-size:13px;color:var(--muted);line-height:1.55}
 </div>
 
 <script>
-var CFG = {"headers":["event_code","event_name","site_name","district","ward_number","season","group_name","officer_name","planting_date","planting_purpose","spacing","area_planted_ha","participants_total","participants_female","participants_youth","participants_disability","latitude","longitude","species_scientific_name","species_common_name","species_local_name","species_origin","species_category","seedlings_supplied","seedlings_planted","stock_type","notes"],"pointHeaders":["point_seq","point_label","latitude","longitude","altitude_m","gps_accuracy_m","feature_note","captured_on","captured_by"],"assessHeaders":["event_code","species_scientific_name","assessment_date","months_after_planting","trees_assessed","trees_alive","mean_height_cm","main_mortality_cause","assessed_by","notes"],"mortality":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"nurseryHeaders":["name","nursery_type","district","ward_number","operator","latitude","longitude","gps_accuracy_m","annual_capacity","contact_person","phone","notes"],"nurseryTypes":["Forestry Commission","Community","School","Private","Non-governmental organisation","Rural District Council","Institutional"],"speciesOrigin":["Indigenous","Exotic"],"speciesCategory":["Timber","Fruit","Fuelwood","Agroforestry","Medicinal","Ornamental","Fodder"],"species":[["Adansonia digitata","Baobab","Indigenous"],["Afzelia quanzensis","Pod mahogany","Indigenous"],["Albizia amara","Bitter albizia","Indigenous"],["Azanza garckeana","Snot apple","Indigenous"],["Baikiaea plurijuga","Zambezi teak","Indigenous"],["Brachystegia spiciformis","Msasa","Indigenous"],["Cajanus cajan","Pigeon pea","Exotic"],["Carica papaya","Pawpaw","Exotic"],["Citrus limon","Lemon","Exotic"],["Citrus sinensis","Sweet orange","Exotic"],["Colophospermum mopane","Mopane","Indigenous"],["Combretum imberbe","Leadwood","Indigenous"],["Diospyros mespiliformis","Jackalberry","Indigenous"],["Erythrina abyssinica","Lucky bean tree","Indigenous"],["Eucalyptus camaldulensis","River red gum","Exotic"],["Eucalyptus cloeziana","Gympie messmate","Exotic"],["Eucalyptus grandis","Rose gum","Exotic"],["Eucalyptus grandis x camaldulensis","GxC hybrid","Exotic"],["Eucalyptus grandis x tereticornis","GxT hybrid","Exotic"],["Eucalyptus tereticornis","Forest red gum","Exotic"],["Faidherbia albida","Apple-ring acacia","Indigenous"],["Ficus sycomorus","Sycamore fig","Indigenous"],["Gliricidia sepium","Gliricidia","Exotic"],["Gmelina arborea","Gmelina","Exotic"],["Grevillea robusta","Silky oak","Exotic"],["Julbernardia globiflora","Munondo","Indigenous"],["Khaya anthotheca","Red mahogany","Indigenous"],["Kigelia africana","Sausage tree","Indigenous"],["Leucaena leucocephala","Leucaena","Exotic"],["Macadamia integrifolia","Macadamia","Exotic"],["Mangifera indica","Mango","Exotic"],["Moringa oleifera","Moringa","Exotic"],["Parinari curatellifolia","Mobola plum","Indigenous"],["Persea americana","Avocado","Exotic"],["Pinus elliottii","Slash pine","Exotic"],["Pinus patula","Patula pine","Exotic"],["Pinus taeda","Loblolly pine","Exotic"],["Psidium guajava","Guava","Exotic"],["Pterocarpus angolensis","Mukwa / Bloodwood","Indigenous"],["Sclerocarya birrea","Marula","Indigenous"],["Senegalia polyacantha","White thorn","Indigenous"],["Senna spectabilis","Cassia","Exotic"],["Strychnos cocculoides","Monkey orange","Indigenous"],["Syzygium cordatum","Waterberry","Indigenous"],["Tephrosia vogelii","Fish bean","Exotic"],["Terminalia sericea","Silver cluster leaf","Indigenous"],["Trichilia emetica","Natal mahogany","Indigenous"],["Uapaca kirkiana","Wild loquat","Indigenous"],["Vachellia karroo","Sweet thorn","Indigenous"],["Vachellia sieberiana","Paperbark thorn","Indigenous"],["Ziziphus mauritiana","Indian jujube","Indigenous"]],"districts":["Beitbridge","Bikita","Bindura","Binga","Bubi","Buhera","Bulawayo","Bulilima","Chegutu","Chikomba","Chimanimani","Chipinge","Chiredzi","Chirumhanzu","Chivi","Gokwe North","Gokwe South","Goromonzi","Guruve","Gutu","Gwanda","Gweru","Harare","Hurungwe","Hwange","Hwedza","Insiza","Kariba","Kwekwe","Lupane","Makonde","Makoni","Mangwe","Marondera","Masvingo","Matobo","Mazowe","Mberengwa","Mbire","Mhondoro-Ngezi","Mount Darwin","Mudzi","Murehwa","Mutare","Mutasa","Mutoko","Muzarabani","Mwenezi","Nkayi","Nyanga","Rushinga","Sanyati","Seke","Shamva","Shurugwi","Tsholotsho","Umguza","Umzingwane","Uzumba Maramba Pfungwe","Zaka","Zvimba","Zvishavane"],"purposes":["Woodlot","Fruit orchard","Boundary planting","Riverbank protection","Gully reclamation","Agroforestry","Enrichment planting","Amenity or shade","Fodder bank","Windbreak"],"methods":["Pitting","Ripped lines","Ploughed lines","Direct sowing","Micro-catchment pits","Trench planting"],"stock":["Containerised","Bare root","Rooted cutting","Wildling","Direct seed"],"groups":["School","Community group","Household","Church group","Youth group","Women's group","Institution","Rural District Council","Private grower","Other"],"seasons":["2024/5","2025/6","2026/7","2027/8"],"causes":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"limit":5.0,"version":"5.8","versionDate":"15 December 2026"};
+var CFG = {"headers":["event_code","event_name","site_name","district","ward_number","season","group_name","officer_name","planting_date","planting_purpose","spacing","area_planted_ha","participants_total","participants_female","participants_youth","participants_disability","latitude","longitude","species_scientific_name","species_common_name","species_local_name","species_origin","species_category","seedlings_supplied","seedlings_planted","stock_type","planting_purpose","notes"],"pointHeaders":["point_seq","point_label","latitude","longitude","altitude_m","gps_accuracy_m","feature_note","captured_on","captured_by"],"assessHeaders":["event_code","species_scientific_name","assessment_date","months_after_planting","trees_assessed","trees_alive","mean_height_cm","main_mortality_cause","assessed_by","notes"],"mortality":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"nurseryHeaders":["name","nursery_type","district","ward_number","operator","latitude","longitude","gps_accuracy_m","annual_capacity","contact_person","phone","notes"],"nurseryTypes":["Forestry Commission","Community","School","Private","Non-governmental organisation","Rural District Council","Institutional"],"speciesOrigin":["Indigenous","Exotic"],"speciesCategory":["Timber","Fruit","Fuelwood","Agroforestry","Medicinal","Ornamental","Fodder"],"species":[["Adansonia digitata","Baobab","Indigenous"],["Afzelia quanzensis","Pod mahogany","Indigenous"],["Albizia amara","Bitter albizia","Indigenous"],["Azanza garckeana","Snot apple","Indigenous"],["Baikiaea plurijuga","Zambezi teak","Indigenous"],["Brachystegia spiciformis","Msasa","Indigenous"],["Cajanus cajan","Pigeon pea","Exotic"],["Carica papaya","Pawpaw","Exotic"],["Citrus limon","Lemon","Exotic"],["Citrus sinensis","Sweet orange","Exotic"],["Colophospermum mopane","Mopane","Indigenous"],["Combretum imberbe","Leadwood","Indigenous"],["Diospyros mespiliformis","Jackalberry","Indigenous"],["Erythrina abyssinica","Lucky bean tree","Indigenous"],["Eucalyptus camaldulensis","River red gum","Exotic"],["Eucalyptus cloeziana","Gympie messmate","Exotic"],["Eucalyptus grandis","Rose gum","Exotic"],["Eucalyptus grandis x camaldulensis","GxC hybrid","Exotic"],["Eucalyptus grandis x tereticornis","GxT hybrid","Exotic"],["Eucalyptus tereticornis","Forest red gum","Exotic"],["Faidherbia albida","Apple-ring acacia","Indigenous"],["Ficus sycomorus","Sycamore fig","Indigenous"],["Gliricidia sepium","Gliricidia","Exotic"],["Gmelina arborea","Gmelina","Exotic"],["Grevillea robusta","Silky oak","Exotic"],["Julbernardia globiflora","Munondo","Indigenous"],["Khaya anthotheca","Red mahogany","Indigenous"],["Kigelia africana","Sausage tree","Indigenous"],["Leucaena leucocephala","Leucaena","Exotic"],["Macadamia integrifolia","Macadamia","Exotic"],["Mangifera indica","Mango","Exotic"],["Moringa oleifera","Moringa","Exotic"],["Parinari curatellifolia","Mobola plum","Indigenous"],["Persea americana","Avocado","Exotic"],["Pinus elliottii","Slash pine","Exotic"],["Pinus patula","Patula pine","Exotic"],["Pinus taeda","Loblolly pine","Exotic"],["Psidium guajava","Guava","Exotic"],["Pterocarpus angolensis","Mukwa / Bloodwood","Indigenous"],["Sclerocarya birrea","Marula","Indigenous"],["Senegalia polyacantha","White thorn","Indigenous"],["Senna spectabilis","Cassia","Exotic"],["Strychnos cocculoides","Monkey orange","Indigenous"],["Syzygium cordatum","Waterberry","Indigenous"],["Tephrosia vogelii","Fish bean","Exotic"],["Terminalia sericea","Silver cluster leaf","Indigenous"],["Trichilia emetica","Natal mahogany","Indigenous"],["Uapaca kirkiana","Wild loquat","Indigenous"],["Vachellia karroo","Sweet thorn","Indigenous"],["Vachellia sieberiana","Paperbark thorn","Indigenous"],["Ziziphus mauritiana","Indian jujube","Indigenous"]],"districts":["Beitbridge","Bikita","Bindura","Binga","Bubi","Buhera","Bulawayo","Bulilima","Chegutu","Chikomba","Chimanimani","Chipinge","Chiredzi","Chirumhanzu","Chivi","Gokwe North","Gokwe South","Goromonzi","Guruve","Gutu","Gwanda","Gweru","Harare","Hurungwe","Hwange","Hwedza","Insiza","Kariba","Kwekwe","Lupane","Makonde","Makoni","Mangwe","Marondera","Masvingo","Matobo","Mazowe","Mberengwa","Mbire","Mhondoro-Ngezi","Mount Darwin","Mudzi","Murehwa","Mutare","Mutasa","Mutoko","Muzarabani","Mwenezi","Nkayi","Nyanga","Rushinga","Sanyati","Seke","Shamva","Shurugwi","Tsholotsho","Umguza","Umzingwane","Uzumba Maramba Pfungwe","Zaka","Zvimba","Zvishavane"],"purposes":["Woodlot","Fuelwood","Timber","Fruit orchard","Restoration","Boundary planting","Riverbank protection","Gully reclamation","Agroforestry","Enrichment planting","Amenity or shade","Fodder bank","Windbreak"],"methods":["Pitting","Ripped lines","Ploughed lines","Direct sowing","Micro-catchment pits","Trench planting"],"stock":["Containerised","Bare root","Rooted cutting","Wildling","Direct seed"],"groups":["School","Community group","Household","Church group","Youth group","Women's group","Institution","Rural District Council","Private grower","Other"],"seasons":["2024/5","2025/6","2026/7","2027/8"],"causes":["Drought or moisture stress","Livestock browsing","Wild animal damage","Termites","Fire","Poor planting technique","Waterlogging","Weed competition","Theft or vandalism","Pests and diseases","Late planting","Unknown"],"limit":5.0,"version":"5.9","versionDate":"15 December 2026"};
 var K = "trees.capture.v1";
 var store = { events: [], points: [], last: {} };
 var species = [];
@@ -560,7 +564,11 @@ function init(){
   if (vEl) vEl.textContent = "version " + CFG.version + " of " + CFG.versionDate;
   fill("district", CFG.districts, "-- choose --");
   fill("season", CFG.seasons, "");
-  fill("planting_purpose", CFG.purposes, "-- choose --");
+  // A datalist, not a list to choose from: the purposes offered are a starting
+  // point and an officer may type one of their own.
+  var dl = document.getElementById("purposeList");
+  if (dl) CFG.purposes.forEach(function(v){
+    var o = document.createElement("option"); o.value = v; dl.appendChild(o); });
   fill("sp_stock", CFG.stock, "-- choose --");
   fill("as_cause", CFG.mortality, "-- choose --");
   fill("nu_type", CFG.nurseryTypes, "-- choose --");
@@ -1074,11 +1082,22 @@ function addSpecies(){
              + "square spacing.");
     return;
   }
+  var purpose = (val("sp_purpose") || "").replace(/\s+/g, " ").trim();
+  if (!purpose){
+    msg("bad","Enter what this species was planted for. At one planting the citrus may be "
+             + "an orchard while the eucalyptus is for fuelwood, so each species carries "
+             + "its own purpose.");
+    return;
+  }
+  // Settle on the listed spelling where it matches one, so that Orchard and
+  // orchard do not arrive at the office as two different purposes.
+  CFG.purposes.forEach(function(k){
+    if (k.toLowerCase() === purpose.toLowerCase()) purpose = k; });
   var own = speciesDetail(name);
   species.push({ name:name, supplied:val("sp_supplied"), planted:planted,
-                 spacing:spacing, stock:val("sp_stock"), own: !!own });
+                 spacing:spacing, purpose:purpose, stock:val("sp_stock"), own: !!own });
   set("sp_name",""); set("sp_supplied",""); set("sp_planted","");
-  set("sp_spacing",""); set("sp_stock","");
+  set("sp_spacing",""); set("sp_purpose",""); set("sp_stock","");
   render(); spacingCalc();
 }
 function delSpecies(i){ species.splice(i,1); render(); spacingCalc(); }
@@ -1099,7 +1118,7 @@ function saveEvent(){
   var base = {};
   CFG.headers.forEach(function(h){ base[h] = ""; });
   ["event_code","event_name","site_name","district","ward_number","season","group_name",
-   "officer_name","planting_date","planting_purpose","participants_total",
+   "officer_name","planting_date","participants_total",
    "participants_female","participants_youth","participants_disability",
    "latitude","longitude","notes"]
     .forEach(function(k){ base[k] = val(k); });
@@ -1121,6 +1140,7 @@ function saveEvent(){
     r.seedlings_supplied = s.supplied;
     r.seedlings_planted = s.planted;
     r.spacing = s.spacing || "";
+    r.planting_purpose = s.purpose || "";
     r.stock_type = s.stock;
     return r;
   });
@@ -1222,6 +1242,7 @@ function render(){
           var n = parseInt(s.planted,10) || 0;
           return (m2 && n) ? " &middot; " + (n*m2/10000).toFixed(3) + " ha" : "";
         })()
+      + (s.purpose ? " &middot; " + s.purpose : "")
       + (s.stock ? " &middot; " + s.stock : "") + '</div></div>';
   }).join("");
 
